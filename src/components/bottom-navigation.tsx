@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import ProfileMenu from "@/components/auth/profile-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { ResponsiveMenu, ResponsiveMenuTrigger } from "@/components/ui/responsive-menu";
 import { getChromeUser } from "@/lib/session";
 // @catalyst:auth-end
 
@@ -53,8 +53,8 @@ async function ProfileSlot() {
       .join("") || "A";
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+    <ResponsiveMenu>
+      <ResponsiveMenuTrigger asChild>
         <Button
           className="grid h-fit w-16 place-items-center gap-1 p-1"
           size="icon"
@@ -66,13 +66,13 @@ async function ProfileSlot() {
           </Avatar>
           <span className="text-muted-foreground text-xs">You</span>
         </Button>
-      </DropdownMenuTrigger>
+      </ResponsiveMenuTrigger>
       <ProfileMenu
         userName={user.name}
         userEmail={user.email}
         userImage={user.image || undefined}
       />
-    </DropdownMenu>
+    </ResponsiveMenu>
   );
 }
 // @catalyst:auth-end

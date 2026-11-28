@@ -12,7 +12,7 @@ import NotificationMenu from "@/components/notifications/notification-menu";
 import { SidebarUserSkeleton } from "@/components/sidebar/app-sidebar-skeleton";
 import { NavMain } from "@/components/sidebar/nav-main";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { DropdownMenu, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { ResponsiveMenu, ResponsiveMenuTrigger } from "@/components/ui/responsive-menu";
 import {
   Sidebar,
   SidebarContent,
@@ -82,8 +82,8 @@ async function SidebarUser() {
   }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+    <ResponsiveMenu>
+      <ResponsiveMenuTrigger asChild>
         <SidebarMenuButton
           size="lg"
           className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
@@ -104,13 +104,13 @@ async function SidebarUser() {
           </div>
           <ChevronsUpDown className="ml-auto size-4" />
         </SidebarMenuButton>
-      </DropdownMenuTrigger>
+      </ResponsiveMenuTrigger>
       <ProfileMenu
         userName={user.name}
         userEmail={user.email}
         userImage={user.image || undefined}
       />
-    </DropdownMenu>
+    </ResponsiveMenu>
   );
 }
 // @catalyst:auth-end

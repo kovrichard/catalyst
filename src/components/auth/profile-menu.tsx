@@ -6,11 +6,11 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { SignOut } from "@/components/sidebar/signout-button";
 import {
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu";
+  ResponsiveMenuContent,
+  ResponsiveMenuItem,
+  ResponsiveMenuLabel,
+  ResponsiveMenuSeparator,
+} from "@/components/ui/responsive-menu";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
@@ -62,12 +62,13 @@ export default function ProfileMenu({
   // @catalyst:trpc-end
 
   return (
-    <DropdownMenuContent
+    <ResponsiveMenuContent
+      title="Profile menu"
       className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
       align="end"
       sideOffset={4}
     >
-      <DropdownMenuLabel className="p-0 font-normal">
+      <ResponsiveMenuLabel className="p-0 font-normal">
         <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
           <Avatar className="h-8 w-8 rounded-lg">
             <AvatarImage src={userImage} alt={userName} />
@@ -84,47 +85,37 @@ export default function ProfileMenu({
             <span className="truncate text-xs">{userEmail}</span>
           </div>
         </div>
-      </DropdownMenuLabel>
-      <DropdownMenuSeparator />
+      </ResponsiveMenuLabel>
+      <ResponsiveMenuSeparator />
       {/* @catalyst:trpc-start */}
       {/* @catalyst:stripe-start */}
       {billingPortalUrl ? (
-        <DropdownMenuItem className="h-10 p-0">
-          <a
-            href={billingPortalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex size-full items-center gap-2 px-2 py-1.5"
-          >
-            <CreditCard className="shrink-0" />
+        <ResponsiveMenuItem asChild>
+          <a href={billingPortalUrl} target="_blank" rel="noopener noreferrer">
+            <CreditCard />
             <span>Billing</span>
           </a>
-        </DropdownMenuItem>
+        </ResponsiveMenuItem>
       ) : null}
       {/* @catalyst:stripe-end */}
       {/* @catalyst:trpc-end */}
-      <DropdownMenuItem className="cursor-pointer p-0" asChild>
-        <Link href="/settings" className="flex size-full items-center gap-2 px-2 py-1.5">
-          <Settings className="shrink-0" />
+      <ResponsiveMenuItem className="cursor-pointer" asChild>
+        <Link href="/settings">
+          <Settings />
           <span>Settings</span>
         </Link>
-      </DropdownMenuItem>
-      <DropdownMenuSeparator />
-      <DropdownMenuItem className="p-0">
-        <a
-          href="/privacy-policy"
-          target="_blank"
-          className="flex size-full items-center gap-2 px-2 py-1.5"
-          rel="noopener"
-        >
-          <FileText className="shrink-0" />
+      </ResponsiveMenuItem>
+      <ResponsiveMenuSeparator />
+      <ResponsiveMenuItem asChild>
+        <a href="/privacy-policy" target="_blank" rel="noopener">
+          <FileText />
           <span className="relative">
             Privacy Policy
             <ExternalLink className="absolute top-0 -right-4 h-3! w-3!" />
           </span>
         </a>
-      </DropdownMenuItem>
-      <DropdownMenuSeparator />
+      </ResponsiveMenuItem>
+      <ResponsiveMenuSeparator />
       <div className="flex items-center justify-between gap-2 px-2 py-1.5">
         <div className="flex items-center gap-2 text-sm">
           <ActiveThemeIcon className="size-4 shrink-0 text-muted-foreground" />
@@ -148,10 +139,10 @@ export default function ProfileMenu({
           ))}
         </ToggleGroup>
       </div>
-      <DropdownMenuSeparator />
-      <DropdownMenuItem asChild>
+      <ResponsiveMenuSeparator />
+      <ResponsiveMenuItem asChild>
         <SignOut buttonText="Sign Out" />
-      </DropdownMenuItem>
-    </DropdownMenuContent>
+      </ResponsiveMenuItem>
+    </ResponsiveMenuContent>
   );
 }

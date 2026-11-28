@@ -4,6 +4,7 @@
 import { del } from "idb-keyval";
 // @catalyst:trpc-end
 import { LoaderCircle, LogOut } from "lucide-react";
+import type * as React from "react";
 import { useState } from "react";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
 import { signOut } from "@/lib/auth-client";
@@ -11,7 +12,11 @@ import { signOut } from "@/lib/auth-client";
 import { QUERY_CACHE_KEY } from "@/lib/trpc/client";
 // @catalyst:trpc-end
 
-export function SignOut({ buttonText }: Readonly<{ buttonText: string }>) {
+export function SignOut({
+  buttonText,
+  onClick,
+  ...props
+}: Readonly<{ buttonText: string } & React.ComponentProps<typeof SidebarMenuButton>>) {
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSignOut = async () => {
@@ -30,7 +35,14 @@ export function SignOut({ buttonText }: Readonly<{ buttonText: string }>) {
   };
 
   return (
-    <SidebarMenuButton onClick={handleSignOut} disabled={isLoading}>
+    <SidebarMenuButton
+      {...props}
+      onClick={(event) => {
+        onClick?.(event);
+        void handleSignOut();
+      }}
+      disabled={isLoading}
+    >
       {isLoading ? (
         <LoaderCircle className="shrink-0 animate-spin" />
       ) : (
