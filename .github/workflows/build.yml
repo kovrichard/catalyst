@@ -38,32 +38,8 @@ jobs:
       continue-on-error: true
       run: bun audit --audit-level=high
 
-    - name: Check (lint + format)
-      run: bun run check
-
-    - name: Type check
-      run: bun run type-check
-
-    - name: Knip
-      run: bun run knip
-
-    - name: jscpd
-      run: bun run jscpd
-
-    - name: Klint
-      run: bun run klint
-
-    - name: Madge
-      run: bun run madge
-
-    - name: Line endings
-      run: bun run lf
-
-    - name: Secretlint
-      run: bun run secretlint
-
-    - name: Lockfile in sync
-      run: bun run lock:check
+    - name: Gates
+      run: LINT_STAGE=commit bun run gates
 
     - name: Tests
       run: bun run test
