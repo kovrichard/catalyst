@@ -1,5 +1,5 @@
-$schema: https://raw.githubusercontent.com/konvert7/klint/refs/tags/v1.8.0/klint.schema.json
-include: ["src", "scripts", "tests", "emails", "!node_modules/**", "!src/lib/prisma/generated/**"]
+$schema: https://raw.githubusercontent.com/konvert7/klint/refs/tags/v1.13.2/klint.schema.json
+include: ["src", "scripts", "tests", "emails", "package.json", "!node_modules/**", "!src/lib/prisma/generated/**"]
 rules:
   recommended: true
   core:
@@ -115,6 +115,12 @@ arch:
       in: app-ui
       message: "Compose class names with cn() from @/lib/utils instead of a template literal. cn resolves conflicting Tailwind classes, so a className passed in actually overrides the defaults."
 
+  # 2026-12-01: exact versions in every manifest, replacing scripts/check-exact-versions.ts
+  required:
+    - key: ["dependencies.*", "*Dependencies.*", "overrides.**"]
+      pattern: "re:^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+      in: "**/package.json"
+      message: "Pin exact versions: bun add <package> --exact"
   maxLines:
     - limit: 600
       in: ["src/**", "scripts/**", "!src/components/ui/**"]
