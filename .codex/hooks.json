@@ -6,71 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun .agents/hooks/check.ts --codex"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bun .agents/hooks/type-check.ts --codex"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bun .agents/hooks/knip.ts --codex"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bun .agents/hooks/jscpd.ts --codex"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bun .agents/hooks/klint.ts --codex"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bun .agents/hooks/madge.ts --codex"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bun .agents/hooks/lf.ts --codex"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bun .agents/hooks/secretlint.ts --codex"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bun .agents/hooks/lock-check.ts --codex"
+            "command": "bun .agents/hooks/gates.ts --codex"
           }
         ]
       }

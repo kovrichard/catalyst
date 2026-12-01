@@ -1,11 +1,3 @@
 set -e
 
-bun run lint-staged
-bun run type-check
-bun run knip
-bun run jscpd
-bun run klint
-bun run madge
-bun run lf
-bun run secretlint
-bun run lock:check
+LINT_STAGE=commit bun run gates

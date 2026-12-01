@@ -19,7 +19,6 @@
     "test": "bun test --env-file=tests/env.fixture --randomize --isolate",
     "test:mutate": "stryker run",
     "test:mutate:diff": "bun scripts/mutate-diff.ts",
-    "lint-staged": "lint-staged",
     "format": "biome format",
     "format-write": "biome format --write",
     "lint": "biome lint",
@@ -29,12 +28,15 @@
     "knip": "knip",
     "jscpd": "jscpd --no-tips",
     "klint": "klint",
+    "klint:hook": "klint --hook",
+    "klint:github": "klint --reporter github",
     "madge": "madge --circular --extensions ts,tsx --ts-config tsconfig.json --exclude 'prisma/generated' src",
     "lf": "bun scripts/check-lf.ts",
     "lf:fix": "bun scripts/check-lf.ts --fix",
     "lock:check": "bun scripts/check-lock.ts",
     "mcp:sync": "bun scripts/sync-mcp.ts",
     "secretlint": "secretlint \"**/*\"",
+    "gates": "lint-staged --all --fail-on-changes --continue-on-error",
     "update:patch": "ncu -u --target patch -p bun && bun i",
     "update:minor": "ncu -u --target minor -p bun && bun i",
     "configure": "bun scripts/configure.ts",
@@ -42,11 +44,6 @@
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy"
-  },
-  "lint-staged": {
-    "*.{ts,tsx}": [
-      "bun run check"
-    ]
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1116.0",
@@ -120,7 +117,7 @@
     "husky": "9.1.7",
     "jscpd": "5.0.11",
     "knip": "6.24.0",
-    "lint-staged": "17.0.8",
+    "lint-staged": "17.6.2",
     "madge": "8.0.0",
     "npm-check-updates": "22.2.9",
     "postcss": "8.5.16",
