@@ -4,7 +4,7 @@
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "bun .agents/hooks/gates.ts" }
+          { "type": "command", "command": "bun \"$CLAUDE_PROJECT_DIR\"/.agents/hooks/gates.ts" }
         ]
       }
     ]
