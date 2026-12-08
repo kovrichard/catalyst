@@ -16,7 +16,8 @@
       "scripts/**",
       "*.ts",
       "*.mjs",
-      "!src/lib/prisma/generated"
+      "!src/lib/prisma/generated",
+      "!!.claude/worktrees"
     ]
   },
   "formatter": {
