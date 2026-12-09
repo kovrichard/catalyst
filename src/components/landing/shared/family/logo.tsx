@@ -1,4 +1,4 @@
-import type { LogoArt } from "@/lib/landing/family-logo";
+import type { LogoArt } from "@/components/landing/content/family-logo";
 import { cn } from "@/lib/utils";
 
 export function CutLogo({ art, className }: { art: LogoArt; className?: string }) {

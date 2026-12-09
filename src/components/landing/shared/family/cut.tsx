@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { mono } from "@/lib/landing/fonts";
+import { mono } from "@/components/landing/content/fonts";
 import { cn } from "@/lib/utils";
 import { externalProps } from "./external";
 

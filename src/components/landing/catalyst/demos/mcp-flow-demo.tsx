@@ -1,9 +1,9 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { display, mono } from "@/components/landing/content/fonts";
 import { PRODUCT_STAGE } from "@/components/landing/shared/demos/product-stage";
 import { type Act, Check, Stage } from "@/components/landing/stage";
-import { display, mono } from "@/lib/landing/fonts";
 import { cn } from "@/lib/utils";
 import {
   arrowPath,

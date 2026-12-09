@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { display } from "@/lib/landing/fonts";
+import { display } from "@/components/landing/content/fonts";
 import { cn } from "@/lib/utils";
 
 function FamilyHeading({ title, lead }: { title: ReactNode; lead?: ReactNode }) {

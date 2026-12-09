@@ -274,7 +274,7 @@ export function Stage<S extends object>({
       })
     }
     if (!document.fonts || document.fonts.status === 'loaded') release()
-    else document.fonts.ready.then(() => live && release())
+    else document.fonts.ready.then(() => live && release()).catch(() => live && release())
     return () => {
       live = false
       clock.cancelLayoutRaf(frame)
@@ -490,7 +490,7 @@ export function Stage<S extends object>({
       const signal = ctrl.signal
       watchIdle()
       const act = makeAct(signal)
-      ;(async () => {
+      void (async () => {
         do {
           beginLoop()
           try {

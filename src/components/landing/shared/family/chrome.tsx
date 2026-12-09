@@ -3,8 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import CatalystBadge from "@/components/footer/catalyst-badge";
 import GithubStars from "@/components/github-stars";
-import type { LogoArt } from "@/lib/landing/family-logo";
-import { display } from "@/lib/landing/fonts";
+import type { LogoArt } from "@/components/landing/content/family-logo";
+import { display } from "@/components/landing/content/fonts";
 import { cn } from "@/lib/utils";
 import { CutLogo } from "./logo";
 

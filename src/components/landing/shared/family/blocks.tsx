@@ -1,9 +1,9 @@
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
+import { display } from "@/components/landing/content/fonts";
 import { InlineCode } from "@/components/landing/shared/inline-code";
 import type { Stat } from "@/components/landing/shared/proof-stats";
 import type { FaqEntry } from "@/lib/landing/faq";
-import { display } from "@/lib/landing/fonts";
 import { cn } from "@/lib/utils";
 import { FamilySection } from "./section";
 

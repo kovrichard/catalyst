@@ -1,4 +1,4 @@
-import type { LogoArt } from "@/lib/landing/family-logo";
+import type { LogoArt } from "@/components/landing/content/family-logo";
 
 export const CATALYST_LOCKUP: LogoArt = {
   name: "Catalyst",

@@ -1,5 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { catalyst } from "@/components/landing/content/catalyst";
+import { FAQ } from "@/components/landing/content/catalyst-faq";
+import { CATALYST_LOCKUP } from "@/components/landing/content/catalyst-logo";
+import { display } from "@/components/landing/content/fonts";
 import { CommandLine } from "@/components/landing/shared/command-line";
 import { FamilyCta, FamilyFaq } from "@/components/landing/shared/family/blocks";
 import {
@@ -9,10 +13,6 @@ import {
 } from "@/components/landing/shared/family/chrome";
 import { CutButton } from "@/components/landing/shared/family/cut";
 import { InlineCode } from "@/components/landing/shared/inline-code";
-import { CATALYST_LOCKUP } from "@/lib/landing/catalyst/family-logo";
-import { FAQ } from "@/lib/landing/catalyst/faq";
-import { catalyst } from "@/lib/landing/catalyst/product";
-import { display } from "@/lib/landing/fonts";
 import { cn } from "@/lib/utils";
 
 const TAGLINE = "The Next.js starter for building with AI";

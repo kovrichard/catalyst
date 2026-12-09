@@ -8,8 +8,8 @@ import {
   ShipLoop,
 } from "@/components/landing/catalyst/family/story";
 import { CatalystHero } from "@/components/landing/catalyst/family/top";
+import { FAQ } from "@/components/landing/content/catalyst-faq";
 import { faqPageLd, JsonLd } from "@/components/marketing/json-ld";
-import { FAQ } from "@/lib/landing/catalyst/faq";
 import { plainFaq } from "@/lib/landing/faq";
 import { logger } from "@/lib/logger";
 import { metaDescription, metaTitle, openGraph } from "@/lib/metadata";

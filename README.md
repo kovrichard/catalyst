@@ -1,11 +1,16 @@
-# <img src="src/app/icon.svg" alt="" width="28" height="28" /> Catalyst
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/catalyst-wordmark-dark.svg" />
+    <img src=".github/assets/catalyst-wordmark-light.svg" alt="Catalyst" height="36" />
+  </picture>
+</h1>
 
 ![GitHub Workflow Status](https://github.com/kovrichard/catalyst/actions/workflows/build.yml/badge.svg)
 
 Build your product, not your setup. The Next.js starter where your agent reviews itself and your
 app speaks MCP from day one.
 
-https://github.com/user-attachments/assets/b9d199c8-50ea-42f1-8d9f-d833b95aa91f
+[![Catalyst: 9 checks run when your agent stops, and the failures go back to the agent](public/opengraph-image.png)](https://konvert7.com/catalyst)
 
 ## Why Catalyst
 

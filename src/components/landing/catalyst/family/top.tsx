@@ -1,9 +1,9 @@
+import { catalyst } from "@/components/landing/content/catalyst";
 import { CommandLine } from "@/components/landing/shared/command-line";
 import { FamilyStats } from "@/components/landing/shared/family/blocks";
 import { FamilyHero } from "@/components/landing/shared/family/chrome";
 import { CutButton } from "@/components/landing/shared/family/cut";
 import { lastCommitStats } from "@/components/landing/shared/proof-stats";
-import { catalyst } from "@/lib/landing/catalyst/product";
 import { HookDemo } from "./hook-demo";
 
 export async function CatalystHero() {

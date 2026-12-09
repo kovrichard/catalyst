@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
+import { display, mono } from "@/components/landing/content/fonts";
 import { CommandLine } from "@/components/landing/shared/command-line";
 import { FamilyPanel } from "@/components/landing/shared/family/cut";
 import { FamilySection } from "@/components/landing/shared/family/section";
 import { InlineCode } from "@/components/landing/shared/inline-code";
-import { display, mono } from "@/lib/landing/fonts";
 import { cn } from "@/lib/utils";
 import { ClosedLoopDemo } from "../demos/closed-loop-demo";
 import { McpFlowDemo } from "../demos/mcp-flow-demo";

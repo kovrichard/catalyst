@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { mono } from "@/lib/landing/fonts";
+import { mono } from "@/components/landing/content/fonts";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "./copy-button";
 
