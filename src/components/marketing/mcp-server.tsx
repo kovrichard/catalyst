@@ -153,10 +153,11 @@ export function McpServer() {
       headline="Your next users won't open a browser."
       lead={
         <>
-          Every app will need an MCP server. Catalyst ships one at <code>/api/mcp</code>,
-          with the hard parts built in: API keys your users mint in settings, rate limits
-          per key, every query scoped to the key's owner, and nothing exposed unless you
-          list it. It starts read-only. Adding write access is your call.
+          Every app will need an MCP server. Catalyst ships one at <code>/api/mcp</code>{" "}
+          with the hard parts built in. Users mint API keys in settings, and each key gets
+          its own rate limit. Every query is scoped to the key's owner, and nothing is
+          exposed unless you list it. It starts read-only. Adding write access is your
+          call.
         </>
       }
       artifact={<RequestPath />}

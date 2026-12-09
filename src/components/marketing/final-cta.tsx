@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { display } from "@/lib/fonts";
 import { REPO_URL } from "@/lib/repo";
 import { cn } from "@/lib/utils";
@@ -13,13 +15,18 @@ export function FinalCta() {
         <h2 className={cn(display.className, BEAT_HEADLINE)}>
           Now you're shipping faster.
           <br />
-          <span className="text-muted-foreground">For real this time.</span>
+          <span className="text-brand">For real this time.</span>
         </h2>
         <p className="max-w-xl text-balance text-lg text-muted-foreground leading-relaxed">
           Clone it, run <code>bun run configure</code>, and your agent checks its own work
           from the first prompt.
         </p>
-        <CommandLine command={`git clone ${REPO_URL}.git`} copyable />
+        <div className="flex max-w-full flex-col items-center gap-4 sm:flex-row">
+          <CommandLine command={`git clone ${REPO_URL}.git`} copyable />
+          <Button asChild size="lg">
+            <Link href={REPO_URL}>Clone the repo</Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

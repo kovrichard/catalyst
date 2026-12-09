@@ -4,19 +4,13 @@ import { Button } from "@/components/ui/button";
 import { display } from "@/lib/fonts";
 import { REPO_URL } from "@/lib/repo";
 import { cn } from "@/lib/utils";
-import { meteorMask } from "@/lib/utils/meteor-mask";
+import { CommandLine } from "./command-line";
 import { mono } from "./fonts";
 
 export function Hero() {
   return (
     <div className="relative flex h-full w-full animate-hero-zoom items-center justify-center will-change-[transform,opacity]">
       <div className="container flex animate-hero-reveal flex-col items-center gap-8 text-center will-change-[transform,opacity]">
-        <span
-          aria-hidden="true"
-          className="size-20 shrink-0 bg-current"
-          style={meteorMask}
-        />
-
         <p
           className={cn(
             mono.className,
@@ -34,17 +28,21 @@ export function Hero() {
         >
           Build your product.
           <br />
-          <span className="text-muted-foreground">Not your setup.</span>
+          <span className="text-brand">Not your setup.</span>
         </h1>
 
         <p className="max-w-xl text-balance text-lg text-muted-foreground">
-          Every starter kit hands you auth and payments. This one also hands your agent
-          the rules that keep them intact.
+          Catalyst is a Next.js starter kit for building with AI coding agents. Every
+          starter kit hands you auth and payments. This one also hands your agent the
+          rules that keep them intact.
         </p>
 
-        <Button asChild size="lg">
-          <Link href={REPO_URL}>Clone the repo</Link>
-        </Button>
+        <div className="flex max-w-full flex-col items-center gap-4 sm:flex-row">
+          <Button asChild size="lg">
+            <Link href={REPO_URL}>Clone the repo</Link>
+          </Button>
+          <CommandLine command={`git clone ${REPO_URL}.git`} copyable />
+        </div>
       </div>
 
       <Link

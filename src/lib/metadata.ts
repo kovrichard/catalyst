@@ -20,6 +20,9 @@ const buildTimeOriginByEnvironment: Record<string, string> = {
 export const deployUrl =
   buildTimeOriginByEnvironment[conf.environment] ?? "http://localhost:3000";
 
+const socialImageAlt =
+  "CATALYST logo and the line Build your product. Not your setup, beside a Stop hook window: 9 checks, 3 failed, the errors sent back to the agent";
+
 export const openGraph: Metadata["openGraph"] = {
   title: metaTitle,
   description: metaDescription,
@@ -31,6 +34,7 @@ export const openGraph: Metadata["openGraph"] = {
       url: "/opengraph-image.png",
       width: 1200,
       height: 630,
+      alt: socialImageAlt,
     },
   ],
 };
@@ -44,6 +48,7 @@ export const twitter: Metadata["twitter"] = {
       url: "/twitter-image.png",
       width: 1200,
       height: 630,
+      alt: socialImageAlt,
     },
   ],
 };

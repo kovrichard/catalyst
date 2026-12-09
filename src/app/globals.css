@@ -45,6 +45,7 @@
   --color-card-foreground: var(--card-foreground);
 
   --color-space: #080a0f;
+  --color-brand: #a78bfa;
 
   --color-sidebar: var(--sidebar-background);
   --color-sidebar-foreground: var(--sidebar-foreground);

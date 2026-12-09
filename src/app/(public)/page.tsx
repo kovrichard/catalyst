@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteFooter from "@/components/footer/site-footer";
 import { ClosedLoop } from "@/components/marketing/closed-loop";
+import { Faq } from "@/components/marketing/faq";
 import { FinalCta } from "@/components/marketing/final-cta";
 import { Hero } from "@/components/marketing/hero";
 import { LeanStart } from "@/components/marketing/lean-start";
@@ -42,6 +43,7 @@ export default function Home() {
         <ShipLoop />
         <McpServer />
         <LeanStart />
+        <Faq />
       </main>
       <div className="relative">
         <FinalCta />
