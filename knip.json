@@ -15,7 +15,8 @@
     "src/lib/stripe.ts",
     "src/components/marketing/json-ld.tsx",
     "src/lib/storage/*",
-    "src/lib/actions/uploads.ts"
+    "src/lib/actions/uploads.ts",
+    "src/components/landing/stage/**"
   ],
   "ignoreDependencies": [
     "@opencode-ai/plugin",

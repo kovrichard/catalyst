@@ -18,7 +18,9 @@ export function formatStarCount(stars: number) {
   return `${rounded.replace(TRAILING_ZERO, "")}k`;
 }
 
-export async function getRepoStars(): Promise<number | null> {
+type GithubRepo = { stargazers_count?: unknown; pushed_at?: unknown };
+
+async function getRepo(): Promise<GithubRepo | null> {
   "use cache";
   cacheLife("hours");
 
@@ -31,10 +33,20 @@ export async function getRepoStars(): Promise<number | null> {
       return null;
     }
 
-    const repo = (await response.json()) as { stargazers_count?: unknown };
-
-    return typeof repo.stargazers_count === "number" ? repo.stargazers_count : null;
+    return (await response.json()) as GithubRepo;
   } catch {
     return null;
   }
+}
+
+export async function getRepoStars(): Promise<number | null> {
+  const repo = await getRepo();
+
+  return typeof repo?.stargazers_count === "number" ? repo.stargazers_count : null;
+}
+
+export async function getRepoPushedAt(): Promise<string | null> {
+  const repo = await getRepo();
+
+  return typeof repo?.pushed_at === "string" ? repo.pushed_at : null;
 }

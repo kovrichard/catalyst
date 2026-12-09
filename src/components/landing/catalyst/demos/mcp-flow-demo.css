@@ -1,0 +1,226 @@
+.k7mf {
+  --k7mf-ink: var(--foreground);
+  --k7mf-quiet: var(--muted-foreground);
+  --k7mf-rail: color-mix(in oklab, var(--k7mf-ink) 25%, transparent);
+  --k7mf-pass: oklch(76.5% 0.177 163.223);
+  --k7mf-road: cubic-bezier(0.45, 0, 0.1, 1);
+}
+
+.k7mf .ss-stage {
+  --ss-success: oklch(69.6% 0.17 162.48);
+  --ss-ink-4: color-mix(in oklab, var(--k7mf-ink) 35%, transparent);
+}
+
+.k7mf .k7mf-scene {
+  position: absolute;
+  inset: 0;
+  color: var(--k7mf-ink);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.k7mf .k7mf-lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.k7mf .k7mf-rail {
+  fill: none;
+  stroke: var(--k7mf-rail);
+  stroke-width: 1;
+}
+
+.k7mf .k7mf-head {
+  fill: color-mix(in oklab, var(--k7mf-ink) 60%, transparent);
+}
+
+.k7mf .k7mf-lit {
+  fill: none;
+  stroke: var(--product);
+  stroke-width: 1.5;
+  stroke-dasharray: 1 1;
+  transition: stroke-dashoffset var(--k7mf-travel) var(--k7mf-road);
+}
+
+.k7mf .k7mf-clients,
+.k7mf .k7mf-gates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.k7mf .k7mf-clients {
+  position: absolute;
+  top: 38px;
+  right: calc(100% - 96px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 36px;
+}
+
+.k7mf .k7mf-client {
+  color: var(--k7mf-quiet);
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.k7mf .k7mf-client[data-sending] {
+  color: var(--k7mf-ink);
+}
+
+.k7mf .k7mf-gate {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.k7mf .k7mf-check {
+  position: absolute;
+  top: -42px;
+  left: -8px;
+}
+
+.k7mf .k7mf-tick {
+  position: absolute;
+  top: -20px;
+  left: -0.5px;
+  width: 1px;
+  height: 40px;
+  background: color-mix(in oklab, var(--k7mf-ink) 60%, transparent);
+  transition: background-color 0.3s ease;
+}
+
+.k7mf .k7mf-gate[data-passed] .k7mf-tick {
+  background: var(--k7mf-pass);
+}
+
+.k7mf .k7mf-label {
+  position: absolute;
+  top: 28px;
+  left: -98px;
+  display: flex;
+  flex-direction: column;
+  width: 196px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.k7mf .k7mf-title {
+  color: color-mix(in oklab, var(--k7mf-ink) 90%, transparent);
+  font-weight: 500;
+}
+
+.k7mf .k7mf-detail {
+  color: var(--k7mf-quiet);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.k7mf .k7mf-models {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding-inline: 20px;
+  border: 1px solid var(--k7mf-rail);
+  border-radius: 8px;
+  color: color-mix(in oklab, var(--k7mf-ink) 75%, transparent);
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease;
+}
+
+.k7mf .k7mf-models[data-lit] {
+  border-color: var(--k7mf-ink);
+  background: var(--k7mf-ink);
+  color: var(--background);
+}
+
+.k7mf .k7mf-models-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.k7mf .k7mf-models-path {
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.6;
+}
+
+.k7mf .k7mf-packet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--product);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--product) 60%, transparent);
+  opacity: 0;
+  offset-rotate: auto;
+  scale: 0.5;
+  transition:
+    offset-distance var(--k7mf-travel) var(--k7mf-road),
+    opacity 0.3s ease,
+    scale 0.3s ease;
+}
+
+.k7mf .k7mf-packet[data-on] {
+  opacity: 1;
+  scale: 1;
+}
+
+.k7mf .ss-stage[data-layout="compact"] .k7mf-clients {
+  top: 14px;
+  right: auto;
+  left: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, 118px);
+  justify-items: center;
+  line-height: 20px;
+}
+
+.k7mf .ss-stage[data-layout="compact"] .k7mf-tick {
+  top: -0.5px;
+  left: -20px;
+  width: 40px;
+  height: 1px;
+}
+
+.k7mf .ss-stage[data-layout="compact"] .k7mf-label {
+  top: 0;
+  width: 135px;
+  white-space: normal;
+  transform: translateY(-50%);
+}
+
+.k7mf .ss-stage[data-layout="compact"] [data-side="after"] .k7mf-label {
+  left: 28px;
+  text-align: left;
+}
+
+.k7mf .ss-stage[data-layout="compact"] [data-side="before"] .k7mf-label {
+  left: -163px;
+  text-align: right;
+}
+
+.k7mf .ss-stage[data-layout="compact"] .k7mf-check {
+  top: -8px;
+}
+
+.k7mf .ss-stage[data-layout="compact"] [data-side="after"] .k7mf-check {
+  left: -44px;
+}
+
+.k7mf .ss-stage[data-layout="compact"] [data-side="before"] .k7mf-check {
+  left: 28px;
+}
+
+.k7mf .ss-stage[data-layout="compact"] .k7mf-models {
+  align-items: center;
+}

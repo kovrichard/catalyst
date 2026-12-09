@@ -17,6 +17,7 @@
       "*.ts",
       "*.mjs",
       "!src/lib/prisma/generated",
+      "!src/components/landing/stage",
       "!!.claude/worktrees"
     ]
   },

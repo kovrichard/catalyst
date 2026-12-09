@@ -1,0 +1,248 @@
+.ch .ss-stage {
+  overflow: hidden;
+  background: transparent;
+}
+
+.ch .ch-win {
+  position: absolute;
+  top: 100px;
+  height: 520px;
+}
+
+.ch .ch-win--hook {
+  left: 100px;
+  width: 800px;
+  box-shadow:
+    0 0 0 1px rgb(214 224 255 / 0.1),
+    var(--ss-shadow-hero);
+}
+
+.ch .ch-win--agent {
+  top: 190px;
+  left: 770px;
+  width: 408px;
+  height: 420px;
+  z-index: 1;
+  box-shadow:
+    0 0 0 1px rgb(214 224 255 / 0.14),
+    0 24px 48px -12px rgb(0 0 0 / 0.6);
+}
+
+.ch .ch-body {
+  display: grid;
+  font: 13px / 20px var(--ss-mono);
+}
+
+.ch .ch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.ch .ch-count {
+  color: var(--ss-text-strong);
+  font-weight: 500;
+}
+
+.ch .ch-status {
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.ch .ch-status[data-on] {
+  opacity: 1;
+}
+
+.ch .ch-list {
+  display: grid;
+  padding: 10px 20px 14px;
+}
+
+.ch .ch-row {
+  display: grid;
+  grid-template-columns: 16px 96px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  min-height: 28px;
+}
+
+.ch .ch-mark {
+  width: 16px;
+  height: 16px;
+}
+
+.ch .ch-row .ss-check[data-pending] .ss-check__arc {
+  stroke: var(--ss-accent-2);
+}
+
+.ch .ch-name {
+  color: var(--ss-text);
+  transition: color 0.3s ease;
+}
+
+.ch .ch-row[data-mark="wait"] .ch-name {
+  color: var(--ss-text-faint);
+}
+
+.ch .ch-row[data-mark="run"] .ch-name,
+.ch .ch-row[data-mark="fail"] .ch-name {
+  color: var(--ss-text-strong);
+}
+
+.ch .ch-fail {
+  display: grid;
+  place-items: center;
+}
+
+.ch .ch-fail svg {
+  display: block;
+}
+
+.ch .ch-fail circle {
+  fill: var(--ss-danger);
+}
+
+.ch .ch-fail path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.ch .ch-reason {
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ss-danger-text);
+  opacity: 0;
+  transform: translateX(-6px);
+  will-change: transform;
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s ease;
+}
+
+.ch .ch-reason[data-state] {
+  opacity: 1;
+  transform: none;
+}
+
+.ch .ch-reason[data-state="fixing"] {
+  color: var(--ss-text);
+}
+
+.ch .ch-reason[data-state="fixed"] {
+  color: var(--ss-text-faint);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in oklab, var(--ss-text-faint) 70%, transparent);
+}
+
+.ch .ch-foot {
+  display: none;
+}
+
+.ch .ch-note {
+  color: var(--ss-text-faint);
+}
+
+.ch .ch-session {
+  display: grid;
+  padding: 14px 20px;
+  font: 13px / 22px var(--ss-mono);
+}
+
+.ch .ch-turn {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  padding: 5px 0;
+}
+
+.ch .ch-who {
+  color: var(--ss-text-faint);
+}
+
+.ch .ch-said {
+  color: var(--ss-text);
+}
+
+.ch .ch-turn[data-who="you"] .ch-said {
+  color: var(--ss-text-strong);
+}
+
+.ch .ch-note--session {
+  padding: 5px 0 5px 60px;
+}
+
+.ch .ch-note--payoff {
+  color: var(--ss-success-text);
+}
+
+.ch .ch-link .ss-connector__line {
+  stroke: var(--ss-danger);
+  stroke-width: 2;
+}
+
+.ch .ch-link .ss-connector__arrow {
+  stroke: var(--ss-danger);
+}
+
+.ch .ss-stage[data-layout="compact"] .ch-win--agent {
+  display: none;
+}
+
+.ch .ss-stage[data-layout="compact"] .ch-win--hook {
+  top: 16px;
+  left: 16px;
+  width: 400px;
+}
+
+.ch .ss-stage[data-layout="compact"] .ch-body {
+  font-size: 12px;
+}
+
+.ch .ss-stage[data-layout="compact"] .ch-head {
+  height: 40px;
+  padding: 0 74px 0 16px;
+}
+
+.ch .ch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  column-gap: 12px;
+  padding: 8px 74px 6px 16px;
+}
+
+.ch .ss-stage[data-layout="compact"] .ch-row {
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 10px;
+  min-height: 24px;
+}
+
+.ch .ch-reasons {
+  padding: 0 74px 0 16px;
+}
+
+.ch .ss-stage[data-layout="compact"] .ch-reason {
+  padding: 3px 0 3px 26px;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: normal;
+  transform: none;
+}
+
+.ch .ss-stage[data-layout="compact"] .ch-foot {
+  display: block;
+  padding: 4px 74px 0 42px;
+  font-size: 11px;
+}

@@ -10,6 +10,7 @@
     "node_modules/**",
     "src/lib/prisma/generated/**",
     "**/dist/**",
-    "**/.git/**"
+    "**/.git/**",
+    "src/components/landing/stage/**"
   ]
 }

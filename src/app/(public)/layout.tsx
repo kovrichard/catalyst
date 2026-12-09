@@ -1,6 +1,8 @@
+import "@/components/landing/shared/palette.css";
+import "@/components/landing/shared/family/family.css";
 import type React from "react";
-import BrandLink from "@/components/brand-link";
 import GithubStars from "@/components/github-stars";
+import { CatalystFooter, CatalystHeader } from "@/components/landing/catalyst/family/end";
 import { JsonLd, organizationLd, webSiteLd } from "@/components/marketing/json-ld";
 
 // @catalyst:auth-start
@@ -15,19 +17,23 @@ export default function Layout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="dark flex w-full flex-1 flex-col text-foreground">
+    <div className="dark product-root product-catalyst k7-family flex w-full flex-1 flex-col">
       <JsonLd data={organizationLd()} />
       <JsonLd data={webSiteLd()} />
-      <header className="container flex h-header w-full items-center justify-end gap-4">
-        <BrandLink />
-        <GithubStars />
-        {/* @catalyst:auth-start */}
-        <Suspense fallback={<AuthNavSkeleton />}>
-          <AuthNav />
-        </Suspense>
-        {/* @catalyst:auth-end */}
-      </header>
+      <CatalystHeader
+        actions={
+          <>
+            <GithubStars />
+            {/* @catalyst:auth-start */}
+            <Suspense fallback={<AuthNavSkeleton />}>
+              <AuthNav />
+            </Suspense>
+            {/* @catalyst:auth-end */}
+          </>
+        }
+      />
       {children}
+      <CatalystFooter />
     </div>
   );
 }

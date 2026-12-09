@@ -1,0 +1,34 @@
+.product-root {
+  --background: hsl(226 48% 5%);
+  --foreground: hsl(220 33% 97%);
+  --card: hsl(226 40% 7%);
+  --card-foreground: hsl(220 33% 97%);
+  --popover: hsl(226 40% 8%);
+  --popover-foreground: hsl(220 33% 97%);
+  --primary: hsl(220 33% 97%);
+  --primary-foreground: hsl(226 48% 6%);
+  --secondary: hsl(226 30% 12%);
+  --secondary-foreground: hsl(220 33% 97%);
+  --muted: hsl(226 32% 10%);
+  --muted-foreground: hsl(220.9 16.2% 73.3%);
+  --accent: hsl(226 28% 13%);
+  --accent-foreground: hsl(220 33% 97%);
+  --destructive: hsl(0 100% 80.6%);
+  --destructive-foreground: hsl(226 48% 6%);
+  --success: hsl(162 41.7% 62.4%);
+  --border: hsl(226 26% 14%);
+  --input: hsl(225.9 8.7% 61.8%);
+  --ring: hsl(220 33% 97%);
+  --radius: 0.625rem;
+  color-scheme: dark;
+}
+
+.product-catalyst {
+  --product: #a78bfa;
+}
+
+@layer components {
+  .product-text {
+    color: var(--product);
+  }
+}

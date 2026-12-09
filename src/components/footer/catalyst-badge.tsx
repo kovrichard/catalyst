@@ -24,7 +24,7 @@ export default function CatalystBadge() {
       className="inline-flex min-h-10 items-center gap-2 rounded-md border bg-card px-3 py-1 text-muted-foreground text-sm transition-colors hover:text-foreground"
     >
       <span>Made with</span>
-      <CatalystLogo className="h-3 text-foreground" />
+      <CatalystLogo className="h-3" />
     </a>
   );
 }

@@ -1,0 +1,15 @@
+.product-demo .ss-stage {
+  overflow: hidden;
+  background: transparent;
+}
+
+.product-demo .product-mask {
+  position: absolute;
+  inset: 0;
+  padding: 28px 32px 0;
+  mask-image: linear-gradient(to bottom, #000 66%, transparent 97%);
+}
+
+.product-demo .ss-stage[data-layout="compact"] .product-mask {
+  padding: 20px 16px 0;
+}

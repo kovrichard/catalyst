@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import SiteFooter from "@/components/footer/site-footer";
-import { ClosedLoop } from "@/components/marketing/closed-loop";
-import { Faq } from "@/components/marketing/faq";
-import { FinalCta } from "@/components/marketing/final-cta";
-import { Hero } from "@/components/marketing/hero";
-import { LeanStart } from "@/components/marketing/lean-start";
-import { McpServer } from "@/components/marketing/mcp-server";
-import { ReviewLoop } from "@/components/marketing/review-loop";
-import { ShipLoop } from "@/components/marketing/ship-loop";
-import { StarfieldBackground } from "@/components/marketing/starfield-background";
+import { Faq, FinalCta } from "@/components/landing/catalyst/family/end";
+import {
+  ClosedLoop,
+  LeanStart,
+  McpServer,
+  ReviewLoop,
+  ShipLoop,
+} from "@/components/landing/catalyst/family/story";
+import { CatalystHero } from "@/components/landing/catalyst/family/top";
+import { faqPageLd, JsonLd } from "@/components/marketing/json-ld";
+import { FAQ } from "@/lib/landing/catalyst/faq";
+import { plainFaq } from "@/lib/landing/faq";
 import { logger } from "@/lib/logger";
 import { metaDescription, metaTitle, openGraph } from "@/lib/metadata";
 
@@ -31,24 +33,19 @@ export default function Home() {
 
   return (
     <>
-      <StarfieldBackground />
-      <main className="flex flex-1 flex-col items-center overflow-x-clip">
-        <section className="h-[200svh] w-full">
-          <div className="sticky top-header h-[calc(100svh-var(--spacing-header))]">
-            <Hero />
-          </div>
-        </section>
-        <ReviewLoop />
-        <ClosedLoop />
-        <ShipLoop />
-        <McpServer />
-        <LeanStart />
-        <Faq />
-      </main>
-      <div className="relative">
+      <JsonLd data={faqPageLd(plainFaq(FAQ))} />
+      <main className="flex flex-col">
+        <CatalystHero />
+        <div className="fam-frame">
+          <ReviewLoop />
+          <ClosedLoop />
+          <ShipLoop />
+          <McpServer />
+          <LeanStart />
+          <Faq />
+        </div>
         <FinalCta />
-        <SiteFooter className="sticky bottom-0" />
-      </div>
+      </main>
     </>
   );
 }

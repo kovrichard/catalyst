@@ -1,5 +1,5 @@
 $schema: https://raw.githubusercontent.com/konvert7/klint/refs/tags/v1.13.2/klint.schema.json
-include: ["src", "scripts", "tests", "emails", "package.json", "!node_modules/**", "!src/lib/prisma/generated/**"]
+include: ["src", "scripts", "tests", "emails", "package.json", "!node_modules/**", "!src/lib/prisma/generated/**", "!src/components/landing/stage/**"]
 rules:
   recommended: true
   core:

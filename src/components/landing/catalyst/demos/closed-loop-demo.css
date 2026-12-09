@@ -1,0 +1,172 @@
+.k7cl {
+  --k7cl-ink: var(--foreground);
+  --k7cl-quiet: var(--muted-foreground);
+  --k7cl-miss: var(--destructive);
+  --k7cl-miss-rule: color-mix(in srgb, var(--destructive) 40%, transparent);
+  --k7cl-ok: var(--success);
+  --k7cl-ok-rule: color-mix(in srgb, var(--success) 50%, transparent);
+  --k7cl-run-rule: color-mix(in oklab, var(--k7cl-quiet) 35%, transparent);
+  --k7cl-in: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.k7cl .product-mask {
+  padding: 24px;
+  mask-image: none;
+}
+
+.k7cl .k7cl-log {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  column-gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ss-mono);
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--k7cl-ink);
+}
+
+.k7cl .k7cl-run {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.k7cl .k7cl-run > * {
+  grid-column: 2;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(6px);
+  will-change: transform;
+  transition:
+    transform 0.55s var(--k7cl-in),
+    opacity 0.35s ease;
+}
+
+.k7cl .k7cl-run > [data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+.k7cl .k7cl-run > .k7cl-turn {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding-block: 8px;
+}
+
+.k7cl .k7cl-who {
+  color: var(--k7cl-quiet);
+  font-size: 12px;
+}
+
+.k7cl .k7cl-turn .k7cl-said {
+  color: color-mix(in oklab, var(--k7cl-ink) 70%, transparent);
+}
+
+.k7cl .k7cl-run:first-child > .k7cl-turn:first-child .k7cl-said {
+  color: var(--k7cl-ink);
+}
+
+.k7cl .k7cl-note {
+  padding-block: 8px;
+  color: var(--k7cl-quiet);
+  font-style: italic;
+}
+
+.k7cl .k7cl-verdict {
+  display: grid;
+  grid-template-columns: 1ch 6ch minmax(0, 1fr);
+  column-gap: 16px;
+  padding: 4px 0 4px 16px;
+  border-left: 1px solid var(--k7cl-rule);
+  transition:
+    transform 0.55s var(--k7cl-in),
+    opacity 0.35s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.k7cl .k7cl-verdict[data-tone="miss"] {
+  --k7cl-rule: var(--k7cl-miss-rule);
+  color: var(--k7cl-miss);
+}
+
+.k7cl .k7cl-verdict[data-tone="run"] {
+  --k7cl-rule: var(--k7cl-run-rule);
+}
+
+.k7cl .k7cl-verdict[data-tone="pass"] {
+  --k7cl-rule: var(--k7cl-ok-rule);
+}
+
+.k7cl .k7cl-tool {
+  opacity: 0.55;
+}
+
+.k7cl .k7cl-grid {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.k7cl .k7cl-check {
+  display: flex;
+  gap: 16px;
+  color: color-mix(in oklab, var(--k7cl-quiet) 75%, transparent);
+  transition: color 0.25s ease;
+}
+
+.k7cl .k7cl-check[data-ok] {
+  color: var(--k7cl-ok);
+}
+
+.k7cl .k7cl-glyph {
+  flex: none;
+  width: 1ch;
+}
+
+.k7cl .ss-stage[data-layout="compact"] .product-mask {
+  padding: 16px;
+}
+
+.k7cl .ss-stage[data-layout="compact"] .k7cl-log {
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 13px;
+  line-height: 22px;
+}
+
+.k7cl .ss-stage[data-layout="compact"] .k7cl-run > * {
+  grid-column: 1;
+}
+
+.k7cl .ss-stage[data-layout="compact"] .k7cl-turn {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 2px;
+}
+
+.k7cl .ss-stage[data-layout="compact"] .k7cl-who {
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.k7cl .ss-stage[data-layout="compact"] .k7cl-verdict {
+  grid-template-columns: 1ch minmax(0, 1fr);
+  column-gap: 12px;
+  padding-left: 12px;
+}
+
+.k7cl .ss-stage[data-layout="compact"] .k7cl-verdict > .k7cl-said {
+  grid-column: 2;
+}
+
+.k7cl .ss-stage[data-layout="compact"] .k7cl-grid {
+  column-gap: 8px;
+  font-size: 12px;
+}
+
+.k7cl .ss-stage[data-layout="compact"] .k7cl-check {
+  gap: 8px;
+}

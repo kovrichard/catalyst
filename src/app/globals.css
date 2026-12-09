@@ -44,8 +44,7 @@
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
 
-  --color-space: #080a0f;
-  --color-brand: #a78bfa;
+  --color-success: var(--success);
 
   --color-sidebar: var(--sidebar-background);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -251,63 +250,4 @@
       transparent 1px
     );
   background-size: 64px 64px;
-}
-
-/* Hero entrance: a camera push toward the content rather than a UI slide.
-   The scale lives on its own element so a scroll-driven transform can wrap it
-   without the two animations overwriting each other's transform property. */
-@keyframes heroReveal {
-  from {
-    opacity: 0;
-    transform: scale(0.7);
-    filter: blur(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-    filter: blur(0px);
-  }
-}
-
-@keyframes heroRevealFade {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .animate-hero-reveal {
-    animation: heroReveal 0.6s cubic-bezier(0.33, 1, 0.68, 1) both;
-  }
-
-  .animate-hero-caret {
-    animation: heroRevealFade 0.4s ease-out 0.55s both;
-  }
-}
-
-/* Scroll zoom-forward: the hero flies past the camera as the page moves.
-   Driven by a scroll timeline so there is no listener and no JS. It sits on a
-   wrapper around .animate-hero-reveal, because both animate transform and the
-   later declaration would otherwise win outright instead of composing. */
-@keyframes heroZoom {
-  to {
-    opacity: 0;
-    transform: scale(2.2);
-    filter: blur(8px);
-  }
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .animate-hero-zoom {
-      animation: heroZoom linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 100vh;
-    }
-  }
 }
