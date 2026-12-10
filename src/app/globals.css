@@ -44,7 +44,6 @@
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
 
-  --color-space: #080a0f;
   --color-product: var(--product);
 
   --color-sidebar: var(--sidebar-background);
@@ -222,93 +221,68 @@
   animation: slideOutToBottom 0.3s cubic-bezier(0.5, 0, 0.75, 0) forwards;
 }
 
-/* Blinking terminal cursor */
-@keyframes blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.animate-blink {
-  animation: blink 1s step-end infinite;
-}
-
-/* Faint engineering grid for section backdrops */
-.bg-grid {
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in oklab, currentcolor 8%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, currentcolor 8%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 64px 64px;
-}
-
-/* Hero entrance: a camera push toward the content rather than a UI slide.
-   The scale lives on its own element so a scroll-driven transform can wrap it
-   without the two animations overwriting each other's transform property. */
-@keyframes heroReveal {
-  from {
-    opacity: 0;
-    transform: scale(0.7);
-    filter: blur(10px);
+@layer components {
+  .cta-secondary {
+    display: inline-flex;
+    height: 3rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1.5rem;
+    border: 1px solid var(--input);
+    border-radius: 0.375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
   }
 
-  to {
-    opacity: 1;
-    transform: scale(1);
-    filter: blur(0px);
+  .cta-secondary:hover {
+    background: var(--accent);
+  }
+
+  .cta-secondary:active {
+    background: var(--secondary);
   }
 }
 
-@keyframes heroRevealFade {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+.cta-cut {
+  display: inline-flex;
+  height: 3rem;
+  flex: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .animate-hero-reveal {
-    animation: heroReveal 0.6s cubic-bezier(0.33, 1, 0.68, 1) both;
-  }
-
-  .animate-hero-caret {
-    animation: heroRevealFade 0.4s ease-out 0.55s both;
-  }
+.cta-cut > .cta-cut-body {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 calc(12.86px + 1rem) 0 1.5rem;
+  border-radius: 0.375rem 0 0 0.375rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-weight: 600;
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12.86px) 100%, 0 100%);
+  transition: background-color 0.2s ease;
 }
 
-/* Scroll zoom-forward: the hero flies past the camera as the page moves.
-   Driven by a scroll timeline so there is no listener and no JS. It sits on a
-   wrapper around .animate-hero-reveal, because both animate transform and the
-   later declaration would otherwise win outright instead of composing. */
-@keyframes heroZoom {
-  to {
-    opacity: 0;
-    transform: scale(2.2);
-    filter: blur(8px);
-  }
+.cta-cut > .cta-cut-piece {
+  display: grid;
+  place-items: center;
+  width: 4.125rem;
+  margin-left: -1.27px;
+  border-radius: 0 0.375rem 0.375rem 0;
+  background: var(--product);
+  color: var(--background);
+  clip-path: polygon(12.86px 0, 100% 0, calc(100% - 12.86px) 100%, 0 100%);
+  transition: transform 0.2s ease;
 }
 
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .animate-hero-zoom {
-      animation: heroZoom linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 100vh;
-    }
-  }
+.cta-cut:hover > .cta-cut-body {
+  background: color-mix(in oklab, var(--foreground) 88%, transparent);
+}
+
+.cta-cut:hover > .cta-cut-piece {
+  transform: translateX(3px);
+}
+
+.cta-cut:active > .cta-cut-body {
+  background: color-mix(in oklab, var(--foreground) 80%, transparent);
 }
