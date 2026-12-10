@@ -1,11 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { CutButton } from "@/components/cut-button";
-import { CATALYST_PAGE_URL } from "@/lib/catalyst-page";
-import { display } from "@/lib/fonts";
 import { REPO_URL } from "@/lib/repo";
 import { cn } from "@/lib/utils";
-import { mono } from "./fonts";
+import { CATALYST_PAGE_URL } from "./catalyst-page";
+import { display, mono } from "./fonts";
 
 export function Hero() {
   return (
@@ -18,15 +17,17 @@ export function Hero() {
         <p
           className={cn(
             mono.className,
-            "text-balance text-muted-foreground text-xs uppercase tracking-[0.2em]"
+            "flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground text-xs uppercase tracking-[0.2em]"
           )}
         >
           <span className="inline-flex items-center gap-2 text-product">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-product" />
-            Live preview
+            <span>Live preview</span>
           </span>
-          <span aria-hidden="true"> · </span>
-          The Next.js starter for building with AI
+          <span aria-hidden="true" className="hidden sm:inline">
+            ·
+          </span>
+          <span className="text-balance">The Next.js starter for building with AI</span>
         </p>
         <h1
           className={cn(

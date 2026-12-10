@@ -272,15 +272,20 @@
   background: var(--product);
   color: var(--background);
   clip-path: polygon(12.86px 0, 100% 0, calc(100% - 12.86px) 100%, 0 100%);
-  transition: transform 0.2s ease;
 }
 
 .cta-cut:hover > .cta-cut-body {
   background: color-mix(in oklab, var(--foreground) 88%, transparent);
 }
 
-.cta-cut:hover > .cta-cut-piece {
-  transform: translateX(3px);
+@media (prefers-reduced-motion: no-preference) {
+  .cta-cut > .cta-cut-piece {
+    transition: transform 0.2s ease;
+  }
+
+  .cta-cut:hover > .cta-cut-piece {
+    transform: translateX(3px);
+  }
 }
 
 .cta-cut:active > .cta-cut-body {

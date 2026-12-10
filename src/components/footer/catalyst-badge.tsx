@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CatalystLogo } from "@/components/catalyst-logo";
-import { CATALYST_PAGE_URL } from "@/lib/catalyst-page";
+import { CATALYST_PAGE_URL } from "@/components/marketing/catalyst-page";
 
 export default function CatalystBadge() {
   const [source, setSource] = useState("");
