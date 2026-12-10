@@ -1,4 +1,9 @@
-# <img src="src/app/icon.svg" alt="" width="28" height="28" /> Catalyst
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/catalyst-wordmark-dark.svg" />
+    <img src=".github/assets/catalyst-wordmark-light.svg" alt="Catalyst" height="36" />
+  </picture>
+</h1>
 
 ![GitHub Workflow Status](https://github.com/kovrichard/catalyst/actions/workflows/build.yml/badge.svg)
 
