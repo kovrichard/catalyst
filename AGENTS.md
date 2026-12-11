@@ -82,8 +82,6 @@ use the `shadcn` MCP tool to find and install the missing component.
 - Only write comments for complex logic or when it's not obvious what the code does.
 - Linter, formatter, and type checker are automatically executed after writing code.
   - Fix any errors or warnings until the code passes the checks.
-- Install new dependencies with `bun add <package> --exact`, meaning the exact version of the package.
-  - If a dependency is installed with ^, install that exact version and remove the ^.
 - Write prisma functions in `/src/lib/dao/`. Nothing outside that folder may import the prisma
   client — `src/auth.ts` is the only exception, because Better Auth's `prismaAdapter` takes the
   client instance itself. The `arch.imports` rule in `klint.yaml` enforces this, so a stray
