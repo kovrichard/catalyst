@@ -6,6 +6,7 @@ const schema = z.object({
   // General
   environment: z.enum(["development", "stage", "production"]).default("development"),
   isProductionEnvironment: z.boolean().default(false),
+  useMockGoogle: z.boolean(),
   logLevel: z.enum(["error", "warn", "info", "debug"]).default("info"),
   logDrainUrl: z.string().default(""),
   scheme: z.string().default("https"),
@@ -62,6 +63,7 @@ const envVars = {
   // General
   environment: process.env.ENVIRONMENT,
   isProductionEnvironment: process.env.ENVIRONMENT === "production",
+  useMockGoogle: process.env.NODE_ENV !== "production" && !process.env.GOOGLE_CLIENT_ID,
   logLevel: process.env.LOG_LEVEL,
   logDrainUrl: process.env.LOG_DRAIN_URL,
   scheme: process.env.SCHEME,

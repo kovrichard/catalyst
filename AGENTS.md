@@ -1,5 +1,7 @@
 This application is a Next.js starter kit that helps you build modern web applications faster and easier than ever before.
 
+In development, Google sign-in uses Mockatoo test credentials.
+
 ## Architecture
 
 The starter kit is built with the following stack:
