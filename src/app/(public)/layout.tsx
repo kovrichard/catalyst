@@ -15,7 +15,7 @@ export default function Layout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="dark flex w-full flex-1 flex-col text-foreground">
+    <div className="dark isolate flex w-full flex-1 flex-col bg-background text-foreground">
       <JsonLd data={organizationLd()} />
       <JsonLd data={webSiteLd()} />
       <header className="container flex h-header w-full items-center justify-end gap-4">

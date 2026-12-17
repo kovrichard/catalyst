@@ -1,23 +1,10 @@
 import Link from "next/link";
-import { display } from "@/lib/fonts";
-import { cn } from "@/lib/utils";
-import { meteorMask } from "@/lib/utils/meteor-mask";
+import { CatalystLogo } from "@/components/catalyst-logo";
 
 export default function BrandLink() {
   return (
-    <Link
-      href="/"
-      className={cn(
-        display.className,
-        "mr-auto flex items-center gap-2 whitespace-pre font-bold text-xl tracking-tight"
-      )}
-    >
-      <span
-        aria-hidden="true"
-        className="size-[30px] shrink-0 bg-current"
-        style={meteorMask}
-      />
-      Catalyst
+    <Link href="/" className="mr-auto flex min-h-12 items-center">
+      <CatalystLogo className="h-5 sm:h-6" />
     </Link>
   );
 }
