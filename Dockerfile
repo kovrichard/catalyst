@@ -114,6 +114,9 @@ COPY --chmod=755 ./prisma.config.ts ./prisma.config.ts
 COPY --from=migrate-deps --chmod=755 /temp/migrate/node_modules ./node_modules
 # @catalyst:db-end
 
+# 2026-12-15: Next writes image and page caches under .next at runtime; COPY lands it root-owned, so the runtime user needs these writable.
+RUN mkdir -p .next/cache .next/server/app && chown -R nextjs .next/cache .next/server/app
+
 USER nextjs
 
 EXPOSE 3000
