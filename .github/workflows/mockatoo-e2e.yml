@@ -1,0 +1,73 @@
+name: Mockatoo sign-in
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - AGENTS.md
+      - e2e/**
+      - playwright.config.ts
+      - package.json
+      - bun.lock
+      - src/auth.ts
+      - src/components/auth/**
+      - .github/workflows/mockatoo-e2e.yml
+
+permissions:
+  contents: read
+
+jobs:
+  sign-in:
+    runs-on: ubuntu-latest
+    env:
+      MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
+      MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup Bun.js
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - name: Install Chromium
+        run: sudo apt-get update && sudo apt-get install -y chromium
+      - name: Start dependencies
+        run: |
+          cat > .env <<'EOF'
+          SCHEME=http
+          AUTHORITY=localhost:3000
+          BETTER_AUTH_URL=http://localhost:3000
+          BETTER_AUTH_SECRET=mockatoo-e2e-secret
+          DB_HOST=localhost
+          DB_USER=app_dev
+          DB_PASS=dev_password
+          DB_NAME=dev
+          DB_PORT=5433
+          DB_POOL_PORT=5434
+          REDIS_HOST=localhost
+          REDIS_PORT=6379
+          REDIS_PASS=mockatoo-e2e-redis-password
+          EOF
+          printf 'DATABASE_URL=postgres%s\n' '://app_dev:dev_password@localhost:5434/dev' >> .env
+          printf 'DIRECT_DATABASE_URL=postgres%s\n' '://app_dev:dev_password@localhost:5433/dev' >> .env
+          docker compose up -d database pg_bouncer redis
+          bunx prisma migrate deploy
+      - name: Start app
+        run: |
+          bun run dev > /tmp/catalyst-next.log 2>&1 &
+          for attempt in {1..60}; do
+            curl --fail --silent http://127.0.0.1:3000/login >/dev/null && exit 0
+            sleep 2
+          done
+          cat /tmp/catalyst-next.log
+          exit 1
+      - name: Note skipped credential test
+        if: ${{ env.MOCKATOO_TEST_EMAIL == '' || env.MOCKATOO_TEST_PASSWORD == '' }}
+        run: echo "::notice::MOCKATOO_TEST_EMAIL/PASSWORD are not configured; the credentialed sign-in test will skip."
+      - name: Run sign-in tests
+        run: bun run test:e2e
+        env:
+          BASE_URL: http://localhost:3000
+          PLAYWRIGHT_EXECUTABLE_PATH: /usr/bin/chromium
