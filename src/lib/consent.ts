@@ -37,6 +37,10 @@ const privateConfig = `{
   'allow_ad_personalization_signals': false
 }`;
 
+export function gtagScriptId({ gaId, googleAdsId }: GoogleTagIds) {
+  return gaId || googleAdsId || undefined;
+}
+
 export function googleTagsScript({ gaId, gtmId, googleAdsId }: GoogleTagIds) {
   const configs = [gaId, googleAdsId]
     .filter(Boolean)

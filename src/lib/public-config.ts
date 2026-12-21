@@ -28,7 +28,7 @@ const envVars = {
   // @catalyst:auth-end
 
   // Tracking
-  googleConsentMode: process.env.GOOGLE_CONSENT_MODE,
+  googleConsentMode: process.env.GOOGLE_CONSENT_MODE || undefined,
   gaId: process.env.GOOGLE_ANALYTICS_ID,
   gtmId: process.env.GOOGLE_TAG_MANAGER_ID,
   googleAdsId: process.env.GOOGLE_ADS_ID,

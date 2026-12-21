@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { runInNewContext } from "node:vm";
 import {
   googleTagsScript,
+  gtagScriptId,
   readConsent,
   shouldLoadGoogleTags,
   subscribeToConsent,
@@ -99,6 +100,15 @@ describe("googleTagsScript", () => {
 
     expect(commands(run, "config").map((entry) => entry[1])).toEqual(["G-TEST"]);
     expect(run.loadedScripts).toEqual([]);
+  });
+});
+
+describe("gtagScriptId", () => {
+  it("loads gtag.js for Analytics, or for Ads when Analytics is unset or empty", () => {
+    expect(gtagScriptId({ gaId: "G-TEST", googleAdsId: "AW-TEST" })).toBe("G-TEST");
+    expect(gtagScriptId({ gaId: "", googleAdsId: "AW-TEST" })).toBe("AW-TEST");
+    expect(gtagScriptId({ googleAdsId: "AW-TEST" })).toBe("AW-TEST");
+    expect(gtagScriptId({ gaId: "", googleAdsId: "" })).toBeUndefined();
   });
 });
 

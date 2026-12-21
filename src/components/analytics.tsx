@@ -4,7 +4,12 @@ import Clarity from "@microsoft/clarity";
 import Script from "next/script";
 import { useEffect } from "react";
 import { useConsent } from "@/hooks/use-consent";
-import { type ConsentMode, googleTagsScript, shouldLoadGoogleTags } from "@/lib/consent";
+import {
+  type ConsentMode,
+  googleTagsScript,
+  gtagScriptId,
+  shouldLoadGoogleTags,
+} from "@/lib/consent";
 
 export default function Analytics({
   environment,
@@ -27,7 +32,7 @@ export default function Analytics({
   const loadGoogleTags =
     isProd && hasGoogleTags && shouldLoadGoogleTags(consentMode, consent);
   const loadClarity = isProd && Boolean(clarityId) && consent === "granted";
-  const gtagId = gaId ?? googleAdsId;
+  const gtagId = gtagScriptId({ gaId, googleAdsId });
 
   useEffect(() => {
     if (loadClarity && clarityId) {
