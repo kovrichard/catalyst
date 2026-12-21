@@ -8,6 +8,8 @@ const schema = z.object({
   // @catalyst:auth-end
 
   // Tracking
+  // 2026-12-21: basic loads tags only after Accept; advanced loads them up front for Ads modeling. https://developers.google.com/tag-platform/security/concepts/consent-mode
+  googleConsentMode: z.enum(["basic", "advanced"]).default("basic"),
   gaId: z.string().optional(),
   gtmId: z.string().optional(),
   googleAdsId: z.string().optional(),
@@ -26,6 +28,7 @@ const envVars = {
   // @catalyst:auth-end
 
   // Tracking
+  googleConsentMode: process.env.GOOGLE_CONSENT_MODE || undefined,
   gaId: process.env.GOOGLE_ANALYTICS_ID,
   gtmId: process.env.GOOGLE_TAG_MANAGER_ID,
   googleAdsId: process.env.GOOGLE_ADS_ID,

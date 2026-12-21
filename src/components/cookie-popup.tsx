@@ -5,6 +5,7 @@ import { Cookie } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { type Consent, readConsent, writeConsent } from "@/lib/consent";
 import { cn } from "@/lib/utils";
 
 declare global {
@@ -17,17 +18,14 @@ declare global {
   }
 }
 
-type Consent = "granted" | "denied";
-
 export default function CookiePopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
 
   const updateConsent = (consent: Consent) => {
-    localStorage.setItem("ga-consent", consent);
-    localStorage.setItem("clarity-consent", consent);
+    writeConsent(consent);
 
-    if (typeof window !== "undefined" && window.gtag) {
+    if (window.gtag) {
       window.gtag("consent", "update", {
         ad_storage: consent,
         ad_user_data: consent,
@@ -48,20 +46,17 @@ export default function CookiePopup() {
   };
 
   const handleAccept = () => {
-    localStorage.setItem("cookie-popup-accepted", "true");
     setIsExiting(true);
     updateConsent("granted");
   };
 
   const handleReject = () => {
-    localStorage.setItem("cookie-popup-accepted", "true");
     setIsExiting(true);
     updateConsent("denied");
   };
 
   useEffect(() => {
-    const accepted = localStorage.getItem("cookie-popup-accepted");
-    if (accepted !== "true") {
+    if (readConsent() === null) {
       // Small delay to ensure smooth entry animation
       setTimeout(() => setIsOpen(true), 1000);
     }
