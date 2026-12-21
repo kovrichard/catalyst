@@ -2,6 +2,7 @@
 import { apiKey } from "@better-auth/api-key";
 // @catalyst:mcp-end
 import { passkey } from "@better-auth/passkey";
+import { mockGoogle } from "@mockatoo/connect-better-auth";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
@@ -68,13 +69,15 @@ export const auth = betterAuth({
     },
   },
   // @catalyst:email-end
-  socialProviders: {
-    google: {
-      enabled: Boolean(conf.googleId) && Boolean(conf.googleSecret),
-      clientId: conf.googleId || "",
-      clientSecret: conf.googleSecret,
-    },
-  },
+  socialProviders: conf.useMockGoogle
+    ? {}
+    : {
+        google: {
+          enabled: Boolean(conf.googleId) && Boolean(conf.googleSecret),
+          clientId: conf.googleId || "",
+          clientSecret: conf.googleSecret,
+        },
+      },
   account: {
     accountLinking: {
       enabled: true,
@@ -96,6 +99,14 @@ export const auth = betterAuth({
     },
   },
   plugins: [
+    ...(conf.useMockGoogle
+      ? [
+          mockGoogle({
+            clientId: conf.googleId || "",
+            clientSecret: conf.googleSecret || "",
+          }),
+        ]
+      : []),
     // @catalyst:mcp-start
     apiKey({
       rateLimit: {

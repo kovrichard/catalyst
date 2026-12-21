@@ -38,7 +38,7 @@ export default function AuthCard({
 }) {
   // The client id is a public build arg, so this resolves correctly in the
   // prerender; the secret is runtime-only and the button never needed it.
-  const hasGoogle = Boolean(conf.googleId);
+  const hasGoogle = conf.useMockGoogle || Boolean(conf.googleId);
   const oauth = showOAuth && hasGoogle;
   const hasProviders = oauth || showPasskey;
 
