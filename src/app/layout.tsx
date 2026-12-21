@@ -70,6 +70,7 @@ export default function RootLayout({
       <head>
         <Analytics
           environment={conf.environment}
+          consentMode={publicConf.googleConsentMode}
           gaId={publicConf.gaId}
           gtmId={publicConf.gtmId}
           googleAdsId={publicConf.googleAdsId}
