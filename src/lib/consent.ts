@@ -3,7 +3,6 @@ export type ConsentMode = "basic" | "advanced";
 
 // Visitors who answered the banner before keep their answer under this key.
 const CONSENT_KEY = "ga-consent";
-const CONSENT_EVENT = "consent-change";
 
 export function readConsent(): Consent | null {
   const stored = localStorage.getItem(CONSENT_KEY);
@@ -13,17 +12,14 @@ export function readConsent(): Consent | null {
 
 export function writeConsent(consent: Consent) {
   localStorage.setItem(CONSENT_KEY, consent);
-  window.dispatchEvent(new Event(CONSENT_EVENT));
+  // Browsers fire "storage" only in other tabs, so this tab announces its own write.
+  window.dispatchEvent(new Event("storage"));
 }
 
 export function subscribeToConsent(onChange: () => void) {
-  window.addEventListener(CONSENT_EVENT, onChange);
   window.addEventListener("storage", onChange);
 
-  return () => {
-    window.removeEventListener(CONSENT_EVENT, onChange);
-    window.removeEventListener("storage", onChange);
-  };
+  return () => window.removeEventListener("storage", onChange);
 }
 
 export function shouldLoadGoogleTags(mode: ConsentMode, consent: Consent | null) {
@@ -63,6 +59,6 @@ gtag('consent', 'default', {
   'analytics_storage': consent
 });
 gtag('js', new Date());
-${configs.join("\n")}
+${configs.join("")}
 ${gtmLoader}`;
 }
