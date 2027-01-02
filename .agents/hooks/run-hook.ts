@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { recordGateFailures } from "./gate-failures";
 
 type HookFormat = "claude" | "cursor" | "opencode" | "codex";
 
@@ -71,6 +72,7 @@ export function runHook(args: string[], format = hookFormatFromArgs()): number {
     return writeSuccess(format, output);
   }
   writeFailure(format, output);
+  recordGateFailures(command, output);
   return 2;
 }
 
