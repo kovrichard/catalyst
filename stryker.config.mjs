@@ -59,7 +59,8 @@ export default {
     // Belt-and-suspenders alongside --env-file above: never let Stryker even copy the
     // real secrets in .env into a sandbox.
     ".env",
-    ".agents",
+    // 2027-01-02: skills only, because tests/run-hook.test.ts runs .agents/hooks
+    ".agents/skills",
     ".claude",
     ".codex",
     ".cursor",

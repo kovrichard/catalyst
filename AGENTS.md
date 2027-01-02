@@ -82,6 +82,7 @@ use the `shadcn` MCP tool to find and install the missing component.
 - Only write comments for complex logic or when it's not obvious what the code does.
 - Linter, formatter, and type checker are automatically executed after writing code.
   - Fix any errors or warnings until the code passes the checks.
+  - Each gate that fails there adds one line, its name and the time, to the main checkout's `.gates/failures.jsonl`; the output is never stored. The folder ignores itself, so never add it to `.gitignore`.
 - Warnings are errors. A linter warning, a test-run warning or an error line in a log that "everyone knows is harmless" gets fixed at its cause, never ignored, suppressed or allow-listed. `bun run check` and `bun run lint` fail on warnings (`--error-on-warnings`).
 - Write prisma functions in `/src/lib/dao/`. Nothing outside that folder may import the prisma
   client — `src/auth.ts` is the only exception, because Better Auth's `prismaAdapter` takes the

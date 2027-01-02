@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { recordGateFailures } from "./gate-failures";
 
 type HookFormat = "claude" | "cursor" | "opencode" | "codex";
 
@@ -20,6 +21,9 @@ function writeFailure(format: HookFormat, output: string): void {
     process.stderr.write(output);
     return;
   }
+  // Claude Code treats blank stdout plus "No such file" in stderr as a missing
+  // hook script and lets the agent stop: https://code.claude.com/docs/en/hooks
+  process.stdout.write("check failed\n");
   process.stderr.write(output);
 }
 
@@ -68,6 +72,7 @@ export function runHook(args: string[], format = hookFormatFromArgs()): number {
     return writeSuccess(format, output);
   }
   writeFailure(format, output);
+  recordGateFailures(command, output);
   return 2;
 }
 
